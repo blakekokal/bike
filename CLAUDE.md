@@ -17,6 +17,7 @@ when reporting the update. Do not bump for changes that don't touch the publishe
 - Keep the `CNAME` file: it holds the custom domain.
 - Logo: `images/logo.png` (header) is the owner's logo with the black parts filled off-white for the black header.
   Full-size sources: `images/logo-light-full.png` (for dark backgrounds) and `images/logo-black-full.png` (for white).
-  The mountain line peaks at the height of the rider's helmet and stops before the front wheel.
+  The mountain line peaks at the height of the rider's helmet and stops before the front wheel (owner's pick;
+  not behind the rider). Rider wheels are perfect circles; there is a slit between the arms like the real emblem.
 - Palette: black background, off-white buttons, vibrant green (`--mint`/`--green`) and amber (`--amber`) accents. No red accent (owner asked to drop it).
   Avoid pastel/mint green.

@@ -12,12 +12,13 @@
     return;
   }
   grid.innerHTML = list.map((r) => {
-    const n = Math.max(0, Math.min(5, Math.round(r.stars || 5)));
+    const n = r.stars ? Math.max(1, Math.min(5, Math.round(r.stars))) : 0;
+    const stars = n ? `<div class="s" aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div>` : '';
     const photo = r.photo ? `<div class="ph"><img src="${esc(r.photo)}" alt="${esc(r.name)}'s BikeEmblem" loading="lazy"></div>` : '';
     return `
       <div class="rv">${photo}
-        <div class="b"><div class="s" aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div>
-          <p>${esc(r.text)}</p><b>${esc(r.name)}${r.where ? ' · ' + esc(r.where) : ''}</b></div></div>`;
+        <div class="b">${stars}
+          <p>“${esc(r.text)}”</p><b>${esc(r.name)}${r.where ? ' · ' + esc(r.where) : ''}</b>${r.source ? `<span class="src">${esc(r.source)}</span>` : ''}</div></div>`;
   }).join('');
 })();
 

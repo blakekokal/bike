@@ -74,3 +74,22 @@ document.getElementById('custom-form').addEventListener('submit', (e) => {
   window.location.href =
     `mailto:BikeEmblem@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
+
+// Light / dark toggle (dark by default; choice is remembered on this device)
+(function themeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const sync = () => {
+    const light = root.dataset.theme === 'light';
+    btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    if (meta) meta.content = light ? '#f6f4ef' : '#0f1113';
+  };
+  btn.addEventListener('click', () => {
+    if (root.dataset.theme === 'light') delete root.dataset.theme;
+    else root.dataset.theme = 'light';
+    try { localStorage.setItem('theme', root.dataset.theme || 'dark'); } catch (e) {}
+    sync();
+  });
+  sync();
+})();

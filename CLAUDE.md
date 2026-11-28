@@ -15,5 +15,5 @@ when reporting the update. Do not bump for changes that don't touch the publishe
 - Trail Reports (customer reviews) live in `reviews.js`; photos in `images/customers/`.
 - Color picker photos are `images/color-<name>.jpg`: emblems cut out onto a light studio backdrop.
 - Keep the `CNAME` file: it holds the custom domain.
-- Palette: black background, off-white buttons, vibrant green (`--mint`/`--green`) and red (`--red`) accents.
+- Palette: black background, off-white buttons, vibrant green (`--mint`/`--green`) and amber (`--amber`) accents. No red accent (owner asked to drop it).
   Avoid pastel/mint green.

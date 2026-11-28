@@ -11,7 +11,24 @@ h1,h2,h3{font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:
 .todo{background:rgba(242,201,76,.15);color:var(--todo);border:1px dashed var(--todo);padding:0 6px;font-style:normal;white-space:nowrap}
 nav{background:var(--blk);border-bottom:1px solid #242625;position:sticky;top:0;z-index:20}
 nav .w{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
-.logo{font:900 1.7rem "Saira Condensed";font-style:italic;text-transform:uppercase}.ver{font:600 .7rem Barlow,sans-serif;letter-spacing:.06em;color:var(--gray);border:1px solid #2a2c2b;border-radius:4px;padding:1px 5px;white-space:nowrap}.brand{display:flex;align-items:flex-end;gap:8px}.logo{display:block;line-height:0}.logo img{height:64px;width:auto;display:block}.brand .ver{margin-bottom:4px}.linkbtn{background:none;border:0;padding:0;color:var(--mint);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.logo b{color:var(--mint)}
+.logo{font:900 1.7rem "Saira Condensed";font-style:italic;text-transform:uppercase}.ver{font:600 .7rem Barlow,sans-serif;letter-spacing:.06em;color:var(--gray);border:1px solid #2a2c2b;border-radius:4px;padding:1px 5px;white-space:nowrap}.brand{display:flex;align-items:flex-end;gap:8px}.logo{display:block;line-height:0}.logo img{height:64px;width:auto;display:block}.brand .ver{margin-bottom:4px}[hidden]{display:none!important}
+.main{position:relative;aspect-ratio:1;max-width:100%}
+.main > img{width:100%;height:100%;object-fit:cover}
+.v3d{position:absolute;inset:0;background:#e9eae6;overflow:hidden}
+.v3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.v3d canvas:active{cursor:grabbing}
+.v3d-msg{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#4a4d48;font:600 .95rem Barlow,sans-serif}
+.v3d-note{position:absolute;left:12px;bottom:10px;margin:0;font:600 .78rem Barlow,sans-serif;color:#3b3e3a;background:rgba(255,255,255,.75);padding:4px 9px;border-radius:4px;pointer-events:none}
+.viewtoggle{position:absolute;right:12px;top:12px;display:flex;z-index:2;background:rgba(0,0,0,.72);padding:3px;gap:3px;border-radius:6px}
+.viewtoggle button{font:800 .85rem "Saira Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d7dad5;background:transparent;border:0;padding:6px 14px;border-radius:4px;cursor:pointer}
+.viewtoggle button.on{background:var(--white);color:var(--blk)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{font:800 .9rem "Saira Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--text);background:transparent;border:1px solid #3a3d39;padding:7px 16px;cursor:pointer;transform:skewX(-14deg)}
+.sizes button.on{background:var(--white);color:var(--blk);border-color:var(--white)}
+.custom-size{display:flex;align-items:center;gap:14px;margin-top:12px}
+.custom-size input{flex:1;accent-color:var(--mint);min-width:0}
+.custom-size output{font:700 .95rem Barlow,sans-serif;color:var(--text);white-space:nowrap;min-width:7.5em}
+.linkbtn{background:none;border:0;padding:0;color:var(--mint);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.logo b{color:var(--mint)}
 .links{display:flex;gap:24px;font:600 .9rem "Saira Condensed";letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
 .ticker{background:var(--white);color:var(--blk);overflow:hidden;white-space:nowrap;font:800 1.25rem "Saira Condensed";font-style:italic;text-transform:uppercase;letter-spacing:.06em;padding:11px 0}
 .ticker span{margin:0 20px}.ticker i{color:var(--amber);font-style:normal}

@@ -22,13 +22,48 @@
   }).join('');
 })();
 
-// Store listing: photo gallery + color picker.
+// Store listing: photo gallery, 3D view, color picker and size options.
 (function shop() {
   const main = document.getElementById('main');
   if (!main) return;
   const thumbs = document.querySelectorAll('.thumbs button');
   const colorThumb = document.getElementById('thumb-color');
+  const v3d = document.getElementById('v3d');
+  const tag = document.getElementById('main-tag');
+  const btnPhoto = document.getElementById('view-photo');
+  const btn3d = document.getElementById('view-3d');
+  const state = { color: '#151515', colorName: 'Black', size: 'original', widthMm: 127, heightMm: 114 };
+  const emit = (type, detail) => document.dispatchEvent(new CustomEvent(type, { detail }));
+
+  // ----- Photo / 3D -----
+  let viewer = null;
+  const showPhoto = () => {
+    v3d.hidden = true; main.hidden = false; tag.hidden = false;
+    btnPhoto.classList.add('on'); btn3d.classList.remove('on');
+  };
+  const show3d = async () => {
+    v3d.hidden = false; main.hidden = true; tag.hidden = true;
+    btn3d.classList.add('on'); btnPhoto.classList.remove('on');
+    thumbs.forEach((x) => x.classList.remove('on'));
+    if (viewer) return;
+    const msg = document.getElementById('v3d-msg');
+    try {
+      const mod = await import('./' + btn3d.dataset.module);
+      viewer = await mod.mount(v3d, { stl: 'media/emblem-original.stl', color: state.color, widthMm: state.widthMm, heightMm: state.heightMm });
+      msg.hidden = true;
+      updateNote();
+    } catch (err) {
+      console.error(err);
+      msg.textContent = "3D view isn't available on this device. The photos show the real emblem.";
+    }
+  };
+  btnPhoto.addEventListener('click', () => { showPhoto(); select(document.querySelector('.thumbs button.on') || colorThumb); });
+  btn3d.addEventListener('click', show3d);
+  const note = document.getElementById('v3d-note');
+  const updateNote = () => { note.textContent = `${state.colorName} · ${state.widthMm} × ${state.heightMm} mm · grid squares are 1 cm · drag to turn`; };
+
   const select = (btn) => {
+    showPhoto();
     thumbs.forEach((x) => x.classList.toggle('on', x === btn));
     main.src = btn.dataset.src;
   };
@@ -40,14 +75,60 @@
     main.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
+  // ----- Color -----
   const swatches = document.querySelectorAll('#sw button');
   const name = document.getElementById('cname');
   swatches.forEach((b) => b.addEventListener('click', () => {
     swatches.forEach((x) => x.classList.toggle('on', x === b));
     name.textContent = b.dataset.n;
-    // Show that color's emblem as the main photo.
+    state.color = getComputedStyle(b).getPropertyValue('--c').trim() || '#151515';
+    state.colorName = b.dataset.n;
     colorThumb.dataset.src = b.dataset.img;
     colorThumb.querySelector('img').src = b.dataset.img;
-    select(colorThumb);
+    if (v3d.hidden) select(colorThumb);        // in 3D, recolor the model and stay in 3D
+    emit('emblem:color', { hex: state.color });
+    updateNote(); updateBuy();
   }));
+
+  // ----- Size -----
+  const SIZES = { original: { w: 127, h: 114, price: '$15', label: 'Original' }, xl: { w: 305, h: 305, price: '$25', label: 'XL' } };
+  const ASPECT = 114 / 127;
+  const sizeBtns = document.querySelectorAll('#sizes button');
+  const sname = document.getElementById('sname');
+  const custom = document.getElementById('custom-size');
+  const range = document.getElementById('size-range');
+  const out = document.getElementById('size-out');
+  const price = document.getElementById('price');
+  const buy = document.getElementById('buy-btn');
+  const buyLabel = document.getElementById('buy-label');
+  const ETSY = buy.getAttribute('href');
+
+  function updateBuy() {
+    if (state.size === 'custom') {
+      const subject = `Custom size BikeEmblem: ${state.widthMm} mm, ${state.colorName}`;
+      const body = `Hi! I'd like a custom size emblem.\n\nColor: ${state.colorName}\nSize: ${state.widthMm} mm wide x ${state.heightMm} mm tall\nQuantity: 1\n\nShip to (city/state):\n`;
+      buy.href = `mailto:BikeEmblem@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      buy.removeAttribute('target');
+      buyLabel.textContent = 'Request this size';
+      price.textContent = 'Quote';
+    } else {
+      const s = SIZES[state.size];
+      buy.href = ETSY; buy.target = '_blank';
+      buyLabel.textContent = `Buy on Etsy · ${s.price}`;
+      price.textContent = s.price;
+    }
+  }
+  function setSize(kind, w) {
+    state.size = kind;
+    if (kind === 'custom') { state.widthMm = w; state.heightMm = Math.round(w * ASPECT); }
+    else { state.widthMm = SIZES[kind].w; state.heightMm = SIZES[kind].h; }
+    sizeBtns.forEach((x) => x.classList.toggle('on', x.dataset.size === kind));
+    custom.hidden = kind !== 'custom';
+    sname.textContent = `${kind === 'custom' ? 'Custom' : SIZES[kind].label} · ${state.widthMm} × ${state.heightMm} mm`;
+    out.textContent = `${state.widthMm} mm wide`;
+    emit('emblem:size', { widthMm: state.widthMm, heightMm: state.heightMm });
+    updateNote(); updateBuy();
+  }
+  sizeBtns.forEach((b) => b.addEventListener('click', () => setSize(b.dataset.size, +range.value)));
+  range.addEventListener('input', () => setSize('custom', +range.value));
 })();

@@ -19,5 +19,9 @@ when reporting the update. Do not bump for changes that don't touch the publishe
   Full-size sources: `images/logo-light-full.png` (for dark backgrounds) and `images/logo-black-full.png` (for white).
   The mountain line peaks at the height of the rider's helmet and stops before the front wheel (owner's pick;
   not behind the rider). Rider wheels are perfect circles; there is a slit between the arms like the real emblem.
+- 3D viewer: `viewer3d.js` (three.js vendored in `vendor/three/`, no CDN) loads `media/emblem-original.stl`
+  ("bike no logo.stl" from the owner, 123.9 x 106.2 x 4 mm, mirrored in the viewer so the rider faces left).
+  It only loads when someone taps "3D" in the Shop. Size buttons: Original 127x114 ($15), XL 305x305 ($25),
+  Custom slider 60-305 mm (buy button becomes an email request). Test it over http (ES modules), not file://.
 - Palette: black background, off-white buttons, vibrant green (`--mint`/`--green`) and amber (`--amber`) accents. No red accent (owner asked to drop it).
   Avoid pastel/mint green.

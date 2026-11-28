@@ -1,0 +1,19 @@
+# BikeEmblem site
+
+Static one-page site (`index.html`, `styles.css`, `script.js`, `reviews.js`), published by GitHub Pages
+from this branch to www.bikeemblem.com. No build step.
+
+## Every update bumps the version
+
+The site shows a version tag next to the logo (`<span class="ver">v1.x</span>` in `index.html`).
+**Before committing any change to the site, run `./bump-version.sh`.** It raises the minor version by one
+(v1.4 -> v1.5) and updates the `?v=` cache-busting on the CSS/JS links. Mention the new version number
+when reporting the update. Do not bump for changes that don't touch the published site (e.g. only this file).
+
+## Other notes
+
+- Trail Reports (customer reviews) live in `reviews.js`; photos in `images/customers/`.
+- Color picker photos are `images/color-<name>.jpg`: emblems cut out onto a light studio backdrop.
+- Keep the `CNAME` file: it holds the custom domain.
+- Palette: black background, off-white buttons, vibrant green (`--mint`/`--green`) and red (`--red`) accents.
+  Avoid pastel/mint green.

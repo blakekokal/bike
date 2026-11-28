@@ -33,6 +33,12 @@
     main.src = btn.dataset.src;
   };
   thumbs.forEach((b) => b.addEventListener('click', () => select(b)));
+  const sizeBtn = document.getElementById('show-size');
+  const sizeThumb = document.querySelector('.thumbs button[data-src="images/size-original.jpg"]');
+  if (sizeBtn && sizeThumb) sizeBtn.addEventListener('click', () => {
+    select(sizeThumb);
+    main.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
 
   const swatches = document.querySelectorAll('#sw button');
   const name = document.getElementById('cname');

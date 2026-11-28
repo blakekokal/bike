@@ -63,7 +63,7 @@ section{padding:90px 0}
 footer{border-top:1px solid #242625;padding:28px 0 80px;color:var(--gray)}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 .hero{position:relative;background:var(--blk);overflow:hidden}
-.hero:after{content:"";position:absolute;right:-6%;top:0;bottom:0;width:58%;background:url(images/hero.jpg) center/cover;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);filter:grayscale(1) contrast(1.1) brightness(.85)}
+.hero:after{content:"";position:absolute;right:-6%;top:0;bottom:0;width:58%;background:url(images/hero-ford.jpg) 62% 50%/cover;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);filter:grayscale(1) contrast(1.1) brightness(.85)}
 .stripes{position:absolute;left:44%;top:0;bottom:0;width:120px;background:linear-gradient(90deg,var(--white) 0 22px,transparent 22px 34px,var(--green) 34px 54px,transparent 54px 66px,var(--amber) 66px 86px,transparent 86px);transform:skewX(-14deg);z-index:1}
 .hero .w{position:relative;z-index:2;padding:100px 0 110px}
 .hero h1{font-size:clamp(3.6rem,9vw,7.6rem);margin:.18em 0 .2em;max-width:8ch}

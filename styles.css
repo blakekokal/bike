@@ -167,7 +167,8 @@ p { margin: 0 0 1em; }
 
 /* Install header with photo */
 .install-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
-.install-photo { width: 180px; aspect-ratio: 1; flex: none; }
+.install-head .section-sub { max-width: 36em; margin-bottom: 0; }
+.install-photo { width: 300px; aspect-ratio: 2845 / 2307; flex: none; }
 
 /* Responsive */
 @media (max-width: 900px) {
@@ -192,5 +193,6 @@ p { margin: 0 0 1em; }
   .benefit-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
   .color-grid { grid-template-columns: repeat(3, 1fr); }
   .road-grid { grid-template-rows: 200px 200px; gap: 10px; }
-  .install-photo { width: 110px; }
+  .install-head { flex-direction: column; align-items: stretch; }
+  .install-photo { width: 100%; }
 }

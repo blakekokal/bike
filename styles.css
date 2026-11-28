@@ -170,11 +170,30 @@ p { margin: 0 0 1em; }
 .install-head .section-sub { max-width: 36em; margin-bottom: 0; }
 .install-photo { width: 300px; aspect-ratio: 2845 / 2307; flex: none; }
 
+/* Reviews */
+.reviews { padding-top: clamp(40px, 6vw, 72px); }
+.reviews-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+.reviews-head .section-sub { margin-bottom: 0; }
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.review { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.review .photo { aspect-ratio: 4 / 3; border-radius: 0; }
+.review-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: .6em; flex: 1; }
+.stars { color: var(--red); letter-spacing: .12em; font-size: 1.05rem; }
+.stars .off { color: var(--line); }
+.review blockquote { margin: 0; font-size: 1rem; flex: 1; }
+.review cite { font-style: normal; font-weight: 700; font-size: .92rem; }
+.review cite span { display: block; font-weight: 400; color: var(--grey); font-size: .85rem; }
+.review-empty { border: 2px dashed #c6bfb0; background: transparent; }
+.review-empty .photo { background: repeating-linear-gradient(135deg, var(--paper-2) 0 14px, #e3ded3 14px 28px); display: grid; place-items: center; }
+.review-empty .photo span { background: var(--paper); color: var(--grey); font-weight: 600; font-size: .85rem; padding: .4em .9em; border-radius: 999px; }
+.review-empty .review-body { color: var(--grey); }
+.review-empty .bar { height: 10px; border-radius: 5px; background: var(--paper-2); }
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-grid, .craft-grid, .custom-grid { grid-template-columns: 1fr; }
   .benefit-grid { grid-template-columns: repeat(2, 1fr); }
-  .product-grid, .store-grid { grid-template-columns: 1fr 1fr; }
+  .product-grid, .store-grid, .review-grid { grid-template-columns: 1fr 1fr; }
   .color-grid { grid-template-columns: repeat(5, 1fr); }
   .road-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 280px 280px; }
   .road-a { grid-row: span 1; }
@@ -189,7 +208,7 @@ p { margin: 0 0 1em; }
   .nav .btn { margin-top: 12px; text-align: center; }
 }
 @media (max-width: 560px) {
-  .product-grid, .store-grid, .install-notes, .steps, .custom-form .row { grid-template-columns: 1fr; }
+  .product-grid, .store-grid, .review-grid, .install-notes, .steps, .custom-form .row { grid-template-columns: 1fr; }
   .benefit-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
   .color-grid { grid-template-columns: repeat(3, 1fr); }
   .road-grid { grid-template-rows: 200px 200px; gap: 10px; }

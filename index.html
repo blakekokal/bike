@@ -22,6 +22,7 @@
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav">
+      <a href="#reviews">Reviews</a>
       <a href="#products">Products</a>
       <a href="#colors">Colors</a>
       <a href="#custom">Custom Orders</a>
@@ -54,6 +55,21 @@
       <figure class="hero-media photo" data-label="Hero photo">
         <img src="images/hero.jpg" alt="Black BikeEmblem mounted next to the bowtie on a red Chevy tailgate" width="1050" height="1400">
       </figure>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="section reviews">
+    <div class="wrap">
+      <div class="section-head reviews-head">
+        <div>
+          <p class="eyebrow">From our riders</p>
+          <h2>Seen on real rides</h2>
+          <p class="section-sub">Photos and reviews from BikeEmblem customers.</p>
+        </div>
+        <a class="btn btn-ghost" id="share-ride" href="mailto:BikeEmblem@gmail.com?subject=My%20BikeEmblem%20photo%20%26%20review&body=Name%3A%0AWhere%20%2F%20vehicle%3A%0AStars%20(1-5)%3A%0AReview%3A%0A%0A(Attach%20a%20photo%20of%20your%20emblem!)">Share your ride</a>
+      </div>
+      <div class="review-grid" id="review-grid"></div>
     </div>
   </section>
 
@@ -304,6 +320,7 @@
   </div>
 </footer>
 
+<script src="reviews.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

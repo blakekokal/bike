@@ -1,3 +1,41 @@
+// Customer reviews (edit reviews.js to add them)
+(function renderReviews() {
+  const grid = document.getElementById('review-grid');
+  if (!grid) return;
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const list = (window.REVIEWS || []).slice(0, 6);
+  if (!list.length) {
+    // Empty slots shown until real reviews are added.
+    grid.innerHTML = [1, 2, 3].map(() => `
+      <article class="review review-empty" aria-hidden="true">
+        <div class="photo"><span>Customer photo</span></div>
+        <div class="review-body">
+          <div class="stars"><span class="off">★★★★★</span></div>
+          <div class="bar" style="width:92%"></div>
+          <div class="bar" style="width:76%"></div>
+          <div class="bar" style="width:40%"></div>
+          <strong>Customer review goes here</strong>
+        </div>
+      </article>`).join('');
+    return;
+  }
+  grid.innerHTML = list.map((r) => {
+    const n = Math.max(0, Math.min(5, Math.round(r.stars || 5)));
+    const photo = r.photo
+      ? `<figure class="photo" data-label="Customer photo"><img src="${esc(r.photo)}" alt="${esc(r.name)}'s BikeEmblem" loading="lazy"></figure>`
+      : '';
+    return `
+      <article class="review">
+        ${photo}
+        <div class="review-body">
+          <div class="stars" aria-label="${n} out of 5 stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(5 - n)}</span></div>
+          <blockquote>${esc(r.text)}</blockquote>
+          <cite>${esc(r.name)}${r.where ? `<span>${esc(r.where)}</span>` : ''}</cite>
+        </div>
+      </article>`;
+  }).join('');
+})();
+
 // Show a labeled placeholder wherever a photo hasn't been added yet.
 document.querySelectorAll('.photo img').forEach((img) => {
   const mark = () => img.closest('.photo').classList.add('missing');

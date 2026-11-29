@@ -22,6 +22,11 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:84px
 .viewtoggle{position:absolute;right:12px;top:12px;display:flex;z-index:2;background:rgba(0,0,0,.72);padding:3px;gap:3px;border-radius:6px}
 .viewtoggle button{font:800 .85rem "Saira Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d7dad5;background:transparent;border:0;padding:6px 14px;border-radius:4px;cursor:pointer}
 .viewtoggle button.on{background:var(--white);color:var(--blk)}
+.sizehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.units{display:inline-flex;margin-left:auto;border:1px solid #3a3d39;border-radius:4px;overflow:hidden}
+.units button{font:700 .78rem Barlow,sans-serif;letter-spacing:.04em;color:var(--gray);background:transparent;border:0;padding:3px 10px;cursor:pointer;text-transform:none}
+.units button.on{background:var(--white);color:var(--blk)}
+.box small.mm{color:var(--gray);font-size:.85em}
 .sizes{display:flex;flex-wrap:wrap;gap:8px}
 .sizes button{font:800 .9rem "Saira Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--text);background:transparent;border:1px solid #3a3d39;padding:7px 16px;cursor:pointer;transform:skewX(-14deg)}
 .sizes button.on{background:var(--white);color:var(--blk);border-color:var(--white)}

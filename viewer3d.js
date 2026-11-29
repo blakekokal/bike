@@ -7,7 +7,7 @@ import { OrbitControls } from './vendor/three/OrbitControls.js';
 const BG = 0xe9eae6;
 const THICKNESS_MM = 4;
 
-export async function mount(container, { stl, color, widthMm, heightMm }) {
+export async function mount(container, { stl, color, widthMm, heightMm, unit = 'in' }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -21,10 +21,15 @@ export async function mount(container, { stl, color, widthMm, heightMm }) {
   const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(-1.2, 1.6, 2.2); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(1.5, -0.6, 1.0); scene.add(rim);
 
-  // 1 cm grid behind the emblem, for scale
-  const grid = new THREE.GridHelper(1000, 100, 0xbfc3bc, 0xd2d5cf);
-  grid.rotation.x = Math.PI / 2; grid.position.z = -0.6;
-  scene.add(grid);
+  // grid behind the emblem, for scale: 1 inch squares (or 1 cm in mm mode)
+  let grid = null;
+  function setGrid(u) {
+    if (grid) { scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); }
+    grid = u === 'in' ? new THREE.GridHelper(40 * 25.4, 40, 0xb3b8b0, 0xc9cdc6) : new THREE.GridHelper(1000, 100, 0xbfc3bc, 0xd2d5cf);
+    grid.rotation.x = Math.PI / 2; grid.position.z = -0.6;
+    scene.add(grid);
+  }
+  setGrid(unit);
 
   // Load and prepare the STL: centered, mirrored so the rider faces left like the real emblem
   const geo = await new STLLoader().loadAsync(stl);
@@ -81,6 +86,7 @@ export async function mount(container, { stl, color, widthMm, heightMm }) {
   new ResizeObserver(resize).observe(container); resize();
 
   document.addEventListener('emblem:color', (e) => mat.color.set(e.detail.hex));
+  document.addEventListener('emblem:units', (e) => setGrid(e.detail.unit));
   document.addEventListener('emblem:size', (e) => {
     const before = camera.position.length();
     shownW = e.detail.widthMm;

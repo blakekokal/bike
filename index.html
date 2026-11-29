@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1.8">
+<link rel="stylesheet" href="styles.css?v=1.9">
 </head>
 <body>
-<nav><div class="w"><div class="brand"><a class="logo" href="#" aria-label="BikeEmblem home"><img src="images/logo.png" alt="BikeEmblem" width="135" height="64"></a><span class="ver" title="Site version">v1.8</span></div><div class="links"><a href="#what">What it is</a><a href="#video">Video</a><a href="#shop">Shop</a><a href="#reports">Trail Reports</a><a href="#lineup">Lineup</a><a href="#install">Install</a><a href="#faq">FAQ</a></div><a class="btn" href="https://www.etsy.com/shop/BikeEmblem" target="_blank" rel="noopener"><span>Buy · $15</span></a></div></nav>
+<nav><div class="w"><div class="brand"><a class="logo" href="#" aria-label="BikeEmblem home"><img src="images/logo.png" alt="BikeEmblem" width="135" height="64"></a><span class="ver" title="Site version">v1.9</span></div><div class="links"><a href="#what">What it is</a><a href="#video">Video</a><a href="#shop">Shop</a><a href="#reports">Trail Reports</a><a href="#lineup">Lineup</a><a href="#install">Install</a><a href="#faq">FAQ</a></div><a class="btn" href="https://www.etsy.com/shop/BikeEmblem" target="_blank" rel="noopener"><span>Buy · $15</span></a></div></nav>
 <header class="hero" id="what"><div class="stripes"></div><div class="w">
   <span class="tag"><span>3D truck emblem · Patent pending</span></span>
   <h1>Built to <span>send it.</span></h1>
@@ -28,7 +28,7 @@
     <li>Color all the way through, so nothing to rub off</li>
     <li>3M adhesive pre-cut on the back</li>
     <li>Goes on your truck or car like a factory badge</li>
-    <li>Original 127 × 114 mm · XL 305 × 305 mm</li>
+    <li>Original 5" × 4.5" · XL 12" × 12"</li>
   </ul></div>
   <div class="card2 no"><span class="num" style="color:var(--amber)">What it isn't</span><h3 style="margin-top:.3em">A sticker or decal</h3><ul>
     <li>Not flat vinyl</li>
@@ -58,11 +58,11 @@
       <button data-src="images/texture-bottom.jpg" aria-label="Show photo"><img src="images/texture-bottom.jpg" alt="Emblem back with adhesive"></button>
       <button data-src="images/road-ford-close.jpg" aria-label="Show photo"><img src="images/road-ford-close.jpg" alt="Emblem on a tailgate"></button>
       <button data-src="images/hero.jpg" aria-label="Show photo"><img src="images/hero.jpg" alt="Emblem on a red Chevy"></button>
-      <button data-src="images/size-original.jpg" aria-label="Show size"><img src="images/size-original.jpg" alt="Emblem measurements: 127 mm wide, 114 mm tall"></button>
+      <button data-src="images/size-original.jpg" aria-label="Show size"><img src="images/size-original.jpg" alt="Emblem measurements: 5 inches wide, 4.5 inches tall"></button>
     </div>
     <div class="main"><img id="main" src="images/color-black.jpg" alt="BikeEmblem product photo"><span class="tag lbl" id="main-tag"><span>Actual product</span></span>
       <div class="v3d" id="v3d" hidden><p class="v3d-msg" id="v3d-msg">Loading 3D model…</p><p class="v3d-note" id="v3d-note"></p></div>
-      <div class="viewtoggle" role="group" aria-label="View"><button type="button" class="on" id="view-photo">Photo</button><button type="button" id="view-3d" data-module="viewer3d.js?v=1.8">3D</button></div>
+      <div class="viewtoggle" role="group" aria-label="View"><button type="button" class="on" id="view-photo">Photo</button><button type="button" id="view-3d" data-module="viewer3d.js?v=1.9">3D</button></div>
     </div>
   </div>
   <div class="buy">
@@ -74,19 +74,20 @@
       <div class="sw" id="sw">
         <button class="on" style="--c:#151515" data-n="Black" data-img="images/color-black.jpg" aria-label="Black"></button><button style="--c:#6f747b" data-n="Grey" data-img="images/color-grey.jpg" aria-label="Grey"></button><button style="--c:#b9bcc0" data-n="Silver" data-img="images/color-silver.jpg" aria-label="Silver"></button><button style="--c:#f2f2ef" data-n="White" data-img="images/color-white.jpg" aria-label="White"></button><button style="--c:#d6271c" data-n="Red" data-img="images/color-red.jpg" aria-label="Red"></button><button style="--c:#f26a10" data-n="Orange" data-img="images/color-orange.jpg" aria-label="Orange"></button><button style="--c:#25a85a" data-n="Green" data-img="images/color-green.jpg" aria-label="Green"></button><button style="--c:#1f47c4" data-n="Blue" data-img="images/color-blue.jpg" aria-label="Blue"></button><button style="--c:#6b4fd1" data-n="Purple" data-img="images/color-purple.jpg" aria-label="Purple"></button>
       </div></div>
-    <div class="opt"><div class="l">Size: <span id="sname" style="color:var(--text)">Original · 127 × 114 mm</span></div>
+    <div class="opt"><div class="l sizehead">Size: <span id="sname" style="color:var(--text)">Original · 5" × 4.5"</span>
+        <span class="units" role="group" aria-label="Units"><button type="button" class="on" data-unit="in">in</button><button type="button" data-unit="mm">mm</button></span></div>
       <div class="sizes" id="sizes" role="group" aria-label="Size">
         <button type="button" class="on" data-size="original">Original</button><button type="button" data-size="xl">XL</button><button type="button" data-size="custom">Custom</button>
       </div>
       <div class="custom-size" id="custom-size" hidden>
-        <input type="range" id="size-range" min="60" max="305" step="1" value="180" aria-label="Custom width in millimeters">
-        <output id="size-out" for="size-range">180 mm wide</output>
+        <input type="range" id="size-range" min="10" max="48" step="1" value="28" aria-label="Custom width">
+        <output id="size-out" for="size-range">7" wide</output>
       </div></div>
     <a class="btn" id="buy-btn" href="https://www.etsy.com/shop/BikeEmblem" target="_blank" rel="noopener"><span id="buy-label">Buy on Etsy · $15</span></a>
     <div class="box"><h3>What you get</h3><ul>
       <li>One 3D-printed emblem in solid ASA plastic</li>
       <li>3M adhesive, pre-cut and already on the back</li>
-      <li><span>Size: 127 mm wide × 114 mm tall · <button type="button" class="linkbtn" id="show-size">See measurements</button></span></li>
+      <li><span>Size: 5" wide × 4.5" tall <small class="mm">(127 × 114 mm)</small> · <button type="button" class="linkbtn" id="show-size">See measurements</button></span></li>
       <li>Lifetime guarantee against defects</li>
     </ul></div>
   </div>
@@ -98,9 +99,9 @@
 <section id="lineup" style="padding-top:0"><div class="w">
   <div class="head"><div><span class="num">03 —</span><h2>The lineup</h2></div></div>
   <div class="grid">
-    <a class="card" href="https://www.etsy.com/shop/BikeEmblem" target="_blank" rel="noopener"><img src="images/original.jpg" alt="Black Original emblem"><div class="b"><h3>Original <span class="price">$15</span></h3><p>The classic rider. 9 colors. 127 × 114 mm.</p></div></a>
+    <a class="card" href="https://www.etsy.com/shop/BikeEmblem" target="_blank" rel="noopener"><img src="images/original.jpg" alt="Black Original emblem"><div class="b"><h3>Original <span class="price">$15</span></h3><p>The classic rider. 9 colors. 5" × 4.5".</p></div></a>
     <a class="card" href="https://www.etsy.com/shop/BikeEmblem" target="_blank" rel="noopener"><img src="images/pony-tail.jpg" alt="Red Pony Tail emblem"><div class="b"><h3>Pony Tail</h3><p>Our newest rider, ponytail flying.</p></div></a>
-    <a class="card" href="https://www.etsy.com/shop/BikeEmblem" target="_blank" rel="noopener"><img src="images/xl-red.jpg" alt="Extra large red emblem beside a standard one"><div class="b"><h3>XL <span class="price">$25</span></h3><p>305 × 305 mm. For trailers, garages and walls.</p></div></a>
+    <a class="card" href="https://www.etsy.com/shop/BikeEmblem" target="_blank" rel="noopener"><img src="images/xl-red.jpg" alt="Extra large red emblem beside a standard one"><div class="b"><h3>XL <span class="price">$25</span></h3><p>12" × 12". For trailers, garages and walls.</p></div></a>
     <a class="card" href="mailto:BikeEmblem@gmail.com?subject=Custom%20emblem%20request"><img src="images/custom-letters.jpg" alt="Emblem with custom raised lettering"><div class="b"><h3>Custom</h3><p>Your team, trail or initials, raised.</p></div></a>
   </div>
 </div></section>
@@ -119,7 +120,7 @@
     <details open><summary>Is it a sticker?</summary><p>No. It's a solid 3D-printed plastic emblem with a raised rider, like the badges your truck came with. Adhesive pads are already on the back.</p></details>
     <details open><summary>Where does it go?</summary><p>On your car or truck: tailgate, door or body panel. Any clean, smooth surface works.</p></details>
     <details><summary>What comes with it?</summary><p>The emblem, with 3M automotive adhesive pre-cut to shape and already on the back. Nothing else to buy.</p></details>
-    <details><summary>How big is it?</summary><p>The Original is 127 mm wide (wheel to wheel) and 114 mm tall (top of the helmet to the bottom of the wheels). The XL is 305 × 305 mm.</p></details>
+    <details><summary>How big is it?</summary><p>The Original is 5" wide (wheel to wheel) and 4.5" tall (top of the helmet to the bottom of the wheels), or 127 × 114 mm. The XL is 12" × 12" (305 × 305 mm).</p></details>
     <details><summary>Will the color fade or rub off?</summary><p>It's printed in ASA, an outdoor plastic, and the color goes all the way through. There's no paint layer to wear off.</p></details>
     <details><summary>Can I take it off later?</summary><p>Yes. Warm it with a hair dryer, peel it off, and clean up any residue with Goo Gone.</p></details>
   </div>
@@ -133,7 +134,7 @@
   </div>
 </div></section>
 <footer><div class="w"><span>BikeEmblem · Patent pending</span><a href="mailto:BikeEmblem@gmail.com">BikeEmblem@gmail.com</a></div></footer>
-<script src="reviews.js?v=1.8"></script>
-<script src="script.js?v=1.8"></script>
+<script src="reviews.js?v=1.9"></script>
+<script src="script.js?v=1.9"></script>
 </body>
 </html>

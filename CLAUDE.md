@@ -21,7 +21,9 @@ update with the new version number on its own last line (e.g. **Live version: v1
   not behind the rider). Rider wheels are perfect circles; there is a slit between the arms like the real emblem.
 - 3D viewer: `viewer3d.js` (three.js vendored in `vendor/three/`, no CDN) loads `media/emblem-original.stl`
   ("bike no logo.stl" from the owner, 123.9 x 106.2 x 4 mm, mirrored in the viewer so the rider faces left).
-  It only loads when someone taps "3D" in the Shop. Size buttons: Original 127x114 ($15), XL 305x305 ($25),
-  Custom slider 60-305 mm (buy button becomes an email request). Test it over http (ES modules), not file://.
+  It only loads when someone taps "3D" in the Shop. Size buttons: Original 5" x 4.5" ($15), XL 12" x 12" ($25),
+  Custom slider 2.5"-12" in 1/4" steps (buy button becomes an email request). Test it over http (ES modules), not file://.
+- Units: inches are the default everywhere (owner's request), with mm in small parentheses in text.
+  The Shop has an in/mm switch for the size readouts and the 3D grid (1 in squares, or 1 cm in mm mode).
 - Palette: black background, off-white buttons, vibrant green (`--mint`/`--green`) and amber (`--amber`) accents. No red accent (owner asked to drop it).
   Avoid pastel/mint green.

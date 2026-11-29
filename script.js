@@ -32,7 +32,12 @@
   const tag = document.getElementById('main-tag');
   const btnPhoto = document.getElementById('view-photo');
   const btn3d = document.getElementById('view-3d');
-  const state = { color: '#151515', colorName: 'Black', size: 'original', widthMm: 127, heightMm: 114 };
+  const state = { color: '#151515', colorName: 'Black', size: 'original', widthMm: 127, heightMm: 114.3, unit: 'in' };
+  const IN = 25.4;
+  const fmtIn = (mm) => `${(Math.round(mm / IN * 10) / 10).toString()}"`;
+  const fmtMm = (mm) => `${Math.round(mm)} mm`;
+  const fmt = (mm) => (state.unit === 'in' ? fmtIn(mm) : fmtMm(mm));
+  const dims = () => state.unit === 'in' ? `${fmtIn(state.widthMm)} × ${fmtIn(state.heightMm)}` : `${Math.round(state.widthMm)} × ${Math.round(state.heightMm)} mm`;
   const emit = (type, detail) => document.dispatchEvent(new CustomEvent(type, { detail }));
 
   // ----- Photo / 3D -----
@@ -49,7 +54,7 @@
     const msg = document.getElementById('v3d-msg');
     try {
       const mod = await import('./' + btn3d.dataset.module);
-      viewer = await mod.mount(v3d, { stl: 'media/emblem-original.stl', color: state.color, widthMm: state.widthMm, heightMm: state.heightMm });
+      viewer = await mod.mount(v3d, { stl: 'media/emblem-original.stl', color: state.color, widthMm: state.widthMm, heightMm: state.heightMm, unit: state.unit });
       msg.hidden = true;
       updateNote();
     } catch (err) {
@@ -60,7 +65,7 @@
   btnPhoto.addEventListener('click', () => { showPhoto(); select(document.querySelector('.thumbs button.on') || colorThumb); });
   btn3d.addEventListener('click', show3d);
   const note = document.getElementById('v3d-note');
-  const updateNote = () => { note.textContent = `${state.colorName} · ${state.widthMm} × ${state.heightMm} mm · grid squares are 1 cm · drag to turn`; };
+  const updateNote = () => { note.textContent = `${state.colorName} · ${dims()} · grid squares are 1 ${state.unit === 'in' ? 'in' : 'cm'} · drag to turn`; };
 
   const select = (btn) => {
     showPhoto();
@@ -91,8 +96,9 @@
   }));
 
   // ----- Size -----
-  const SIZES = { original: { w: 127, h: 114, price: '$15', label: 'Original' }, xl: { w: 305, h: 305, price: '$25', label: 'XL' } };
-  const ASPECT = 114 / 127;
+  const SIZES = { original: { w: 127, h: 114.3, price: '$15', label: 'Original' }, xl: { w: 304.8, h: 304.8, price: '$25', label: 'XL' } };
+  const ASPECT = 4.5 / 5;
+  const QUARTER = IN / 4;   // slider steps are 1/4 inch
   const sizeBtns = document.querySelectorAll('#sizes button');
   const sname = document.getElementById('sname');
   const custom = document.getElementById('custom-size');
@@ -105,8 +111,8 @@
 
   function updateBuy() {
     if (state.size === 'custom') {
-      const subject = `Custom size BikeEmblem: ${state.widthMm} mm, ${state.colorName}`;
-      const body = `Hi! I'd like a custom size emblem.\n\nColor: ${state.colorName}\nSize: ${state.widthMm} mm wide x ${state.heightMm} mm tall\nQuantity: 1\n\nShip to (city/state):\n`;
+      const subject = `Custom size BikeEmblem: ${fmtIn(state.widthMm)} wide, ${state.colorName}`;
+      const body = `Hi! I'd like a custom size emblem.\n\nColor: ${state.colorName}\nSize: ${fmtIn(state.widthMm)} wide x ${fmtIn(state.heightMm)} tall (${Math.round(state.widthMm)} x ${Math.round(state.heightMm)} mm)\nQuantity: 1\n\nShip to (city/state):\n`;
       buy.href = `mailto:BikeEmblem@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       buy.removeAttribute('target');
       buyLabel.textContent = 'Request this size';
@@ -118,17 +124,29 @@
       price.textContent = s.price;
     }
   }
-  function setSize(kind, w) {
+  function setSize(kind, quarters) {
     state.size = kind;
-    if (kind === 'custom') { state.widthMm = w; state.heightMm = Math.round(w * ASPECT); }
+    if (kind === 'custom') { state.widthMm = quarters * QUARTER; state.heightMm = state.widthMm * ASPECT; }
     else { state.widthMm = SIZES[kind].w; state.heightMm = SIZES[kind].h; }
     sizeBtns.forEach((x) => x.classList.toggle('on', x.dataset.size === kind));
     custom.hidden = kind !== 'custom';
-    sname.textContent = `${kind === 'custom' ? 'Custom' : SIZES[kind].label} · ${state.widthMm} × ${state.heightMm} mm`;
-    out.textContent = `${state.widthMm} mm wide`;
+    showSize();
     emit('emblem:size', { widthMm: state.widthMm, heightMm: state.heightMm });
-    updateNote(); updateBuy();
+    updateBuy();
+  }
+  function showSize() {
+    sname.textContent = `${state.size === 'custom' ? 'Custom' : SIZES[state.size].label} · ${dims()}`;
+    out.textContent = `${fmt(state.widthMm)} wide`;
+    updateNote();
   }
   sizeBtns.forEach((b) => b.addEventListener('click', () => setSize(b.dataset.size, +range.value)));
   range.addEventListener('input', () => setSize('custom', +range.value));
+  // inches / millimeters
+  const unitBtns = document.querySelectorAll('.units button');
+  unitBtns.forEach((b) => b.addEventListener('click', () => {
+    state.unit = b.dataset.unit;
+    unitBtns.forEach((x) => x.classList.toggle('on', x === b));
+    showSize();
+    emit('emblem:units', { unit: state.unit });
+  }));
 })();

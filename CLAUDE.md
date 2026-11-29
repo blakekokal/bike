@@ -7,7 +7,8 @@ from this branch to www.bikeemblem.com. No build step.
 
 The site shows a version tag next to the logo (`<span class="ver">v1.x</span>` in `index.html`).
 **Before committing any change to the site, run `./bump-version.sh`.** It raises the minor version by one
-(v1.4 -> v1.5) and updates the `?v=` cache-busting on the CSS/JS links. End every reply that pushes a site
+(v1.4 -> v1.5) and updates the `?v=` cache-busting on the CSS/JS links and on the logo/icon images
+(any `src`/`href` ending in `?v=..."` gets the new number, so add `?v=1` to any image whose file is replaced in place). End every reply that pushes a site
 update with the new version number on its own last line (e.g. **Live version: v1.9**) so the owner can check it. Do not bump for changes that don't touch the published site (e.g. only this file).
 
 ## Other notes

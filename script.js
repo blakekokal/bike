@@ -64,6 +64,14 @@
   };
   btnPhoto.addEventListener('click', () => { showPhoto(); select(document.querySelector('.thumbs button.on') || colorThumb); });
   btn3d.addEventListener('click', show3d);
+  // AR: see it on your car at real size (phone camera)
+  const btnAr = document.getElementById('view-ar');
+  if (btnAr) btnAr.addEventListener('click', async () => {
+    try {
+      const mod = await import('./' + btnAr.dataset.module);
+      mod.open({ viewerModule: './' + btn3d.dataset.module, stl: 'media/emblem-original.stl', color: state.color, colorName: state.colorName, widthMm: state.widthMm, heightMm: state.heightMm, label: dims() });
+    } catch (err) { console.error(err); }
+  });
   const note = document.getElementById('v3d-note');
   const updateNote = () => { note.textContent = `${state.colorName} · ${dims()} · grid squares are 1 ${state.unit === 'in' ? 'in' : 'cm'} · drag to turn`; };
 

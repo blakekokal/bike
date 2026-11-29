@@ -7,6 +7,27 @@ import { OrbitControls } from './vendor/three/OrbitControls.js';
 const BG = 0xe9eae6;
 const THICKNESS_MM = 4;
 
+// Load and prepare the STL: centered, back face on z=0, mirrored so the rider faces left like the real emblem.
+// Cached, so the 3D view and AR share one download.
+const cache = new Map();
+export function loadEmblem(stl) {
+  if (!cache.has(stl)) cache.set(stl, new STLLoader().loadAsync(stl).then((geo) => {
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) pos.setX(i, -pos.getX(i));
+    for (let i = 0; i < pos.count; i += 3) {           // mirroring flips the winding; swap two corners back
+      const x = pos.getX(i + 1), y = pos.getY(i + 1), z = pos.getZ(i + 1);
+      pos.setXYZ(i + 1, pos.getX(i + 2), pos.getY(i + 2), pos.getZ(i + 2));
+      pos.setXYZ(i + 2, x, y, z);
+    }
+    geo.computeVertexNormals();
+    geo.computeBoundingBox();
+    const bb = geo.boundingBox, size = new THREE.Vector3(); bb.getSize(size);
+    geo.translate(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, -bb.min.z);
+    return { geo, size };
+  }));
+  return cache.get(stl);
+}
+
 export async function mount(container, { stl, color, widthMm, heightMm, unit = 'in' }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -31,19 +52,7 @@ export async function mount(container, { stl, color, widthMm, heightMm, unit = '
   }
   setGrid(unit);
 
-  // Load and prepare the STL: centered, mirrored so the rider faces left like the real emblem
-  const geo = await new STLLoader().loadAsync(stl);
-  const pos = geo.attributes.position;
-  for (let i = 0; i < pos.count; i++) pos.setX(i, -pos.getX(i));
-  for (let i = 0; i < pos.count; i += 3) {           // mirroring flips the winding; swap two corners back
-    const x = pos.getX(i + 1), y = pos.getY(i + 1), z = pos.getZ(i + 1);
-    pos.setXYZ(i + 1, pos.getX(i + 2), pos.getY(i + 2), pos.getZ(i + 2));
-    pos.setXYZ(i + 2, x, y, z);
-  }
-  geo.computeVertexNormals();
-  geo.computeBoundingBox();
-  const bb = geo.boundingBox, size = new THREE.Vector3(); bb.getSize(size);
-  geo.translate(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, -bb.min.z);
+  const { geo, size } = await loadEmblem(stl);
   const modelW = size.x, modelT = size.z || THICKNESS_MM;
 
   const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: 0.78, metalness: 0.0 });

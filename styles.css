@@ -135,3 +135,20 @@ footer{border-top:1px solid #242625;padding:28px 0 80px;color:var(--gray)}footer
 
 @media(max-width:860px){.vid-grid{grid-template-columns:1fr;gap:32px;justify-items:center}.vid-copy{width:100%}.links{display:none}.grid,.stores,.laps{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}.hero:after{opacity:.35;width:100%;clip-path:none}.stripes{display:none}.vs .w{grid-template-columns:1fr 1fr}.vs .photo{grid-column:span 2}.vs .photo img{aspect-ratio:16/9}.shop .w{grid-template-columns:1fr}
 @media(max-width:520px){nav .w{height:72px}.logo img{height:52px}.sw{gap:6px}.sw button{width:30px;height:30px}.grid,.stores,.laps{grid-template-columns:1fr}.play{width:72px;height:72px;margin:-36px 0 0 -36px}nav .btn{display:none}.vs .w{grid-template-columns:1fr}.vs .photo{grid-column:auto}.gal{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(5,1fr);order:2}
+/* AR sheet ("See it on your car") */
+body.arlock{overflow:hidden}
+.arsheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:16px}
+.arsheet[hidden]{display:none}
+.arbox{position:relative;width:min(440px,100%);max-height:100%;overflow:auto;background:var(--asph);border:1px solid #2a2c2b;border-radius:10px;padding:22px 20px 20px}
+.arbox h3{font-size:2rem;margin:.35em 0 .15em}
+.arx{position:absolute;right:8px;top:6px;background:none;border:0;color:var(--gray);font:400 2rem/1 Barlow,sans-serif;cursor:pointer;padding:4px 10px}
+.arx:hover{color:var(--text)}
+.ar-what{margin:0 0 12px;color:var(--mint);font-weight:600}.ar-what small{color:var(--gray);font-weight:500}
+.ar-prev{position:relative;height:200px;background:#e9eae6;border-radius:6px;overflow:hidden}
+.ar-prev model-viewer{width:100%;height:100%;--poster-color:transparent}
+.ar-status{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 18px;text-align:center;color:#3b3e3a;font:600 .95rem Barlow,sans-serif}
+.ar-status[hidden]{display:none}
+.ar-steps{margin:14px 0 8px;padding-left:1.3em;color:var(--text);font-size:.95rem}.ar-steps li{margin:.25em 0}.ar-steps li::marker{color:var(--amber);font-weight:700}
+.ar-tip{margin:0 0 16px;color:var(--gray);font-size:.85rem}
+.ar-go{width:100%;border:0;cursor:pointer;text-align:center}.ar-go:disabled{opacity:.45;cursor:wait}
+.ar-steps[hidden],.ar-tip[hidden],.ar-go[hidden]{display:none}

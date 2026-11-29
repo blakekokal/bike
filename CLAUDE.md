@@ -19,6 +19,8 @@ update with the new version number on its own last line (e.g. **Live version: v1
   Full-size sources: `images/logo-light-full.png` (for dark backgrounds) and `images/logo-black-full.png` (for white).
   The mountain line peaks at the height of the rider's helmet and stops before the front wheel (owner's pick;
   not behind the rider). Rider wheels are perfect circles; there is a slit between the arms like the real emblem.
+  Lettering (owner's pick): retyped in Saira Condensed Black, fully upright (no tilt), stepping up in a straight
+  line to a peak at the first E of EMBLEM and back down, with a word space between BIKE and EMBLEM.
 - 3D viewer: `viewer3d.js` (three.js vendored in `vendor/three/`, no CDN) loads `media/emblem-original.stl`
   ("bike no logo.stl" from the owner, 123.9 x 106.2 x 4 mm, mirrored in the viewer so the rider faces left).
   It only loads when someone taps "3D" in the Shop. Size buttons: Original 5" x 4.5" ($15), XL 12" x 12" ($25),

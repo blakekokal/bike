@@ -28,7 +28,7 @@ Every update should go live on its own; don't stop at a side branch and wait for
   the real emblem; green and white are still the older photo cutouts). Lime is a color too.
 - Shop has a Background picker (drag square + hue bar + hex field + presets, saved in localStorage) that colors the
   photo stage and the 3D viewer background (`emblem:bg` event).
-- Shop has a Rider switch: Original (10 colors) or Pony Tail (Grey, Yellow: `images/ponytail-*.jpg`).
+- Shop has a Rider switch: Original (10 colors) or Pony Tail (Grey, Yellow: `images/ponytail-*.webp`).
   3D and AR buttons hide for the Pony Tail (the STL is the Original's shape).
 - Keep the `CNAME` file: it holds the custom domain.
 - Logo: `images/logo.png` (header) is the owner's logo with the black parts filled off-white for the black header.

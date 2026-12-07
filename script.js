@@ -54,7 +54,7 @@
     const msg = document.getElementById('v3d-msg');
     try {
       const mod = await import('./' + btn3d.dataset.module);
-      viewer = await mod.mount(v3d, { stl: 'media/emblem-original.stl', color: state.color, widthMm: state.widthMm, heightMm: state.heightMm, unit: state.unit });
+      viewer = await mod.mount(v3d, { stl: 'media/emblem-original.stl', color: state.color, bg: state.bg, widthMm: state.widthMm, heightMm: state.heightMm, unit: state.unit });
       msg.hidden = true;
       updateNote();
     } catch (err) {
@@ -103,6 +103,72 @@
     emit('emblem:color', { hex: state.color });
     updateNote(); updateBuy();
   }));
+
+  // ----- Background color (behind the emblem cutouts and in 3D) -----
+  // Drag the square for lighter/darker and more/less color, slide the bar for the hue, or type a hex code.
+  const gal = document.querySelector('.gal');
+  const sv = document.getElementById('bg-sv');
+  const svKnob = document.getElementById('bg-sv-knob');
+  const hueIn = document.getElementById('bg-hue');
+  const hexIn = document.getElementById('bg-hex');
+  const bgName = document.getElementById('bg-name');
+  const presets = document.querySelectorAll('#bg-presets button');
+  const bg = { h: 80, s: 0, v: 0 };
+  const hsvToHex = (h, s, v) => {
+    const f = (n) => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
+    return '#' + [f(5), f(3), f(1)].map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+  };
+  const hexToHsv = (hex) => {
+    const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+    let h = bg.h;                                          // greys keep the current hue
+    if (d) h = 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+    return { h, s: max ? d / max : 0, v: max };
+  };
+  function applyBg(fromHex) {
+    const hex = fromHex || hsvToHex(bg.h, bg.s, bg.v);
+    state.bg = hex;
+    gal.style.setProperty('--stage', hex);
+    document.getElementById('bgpick').style.setProperty('--stage', hex);
+    sv.style.setProperty('--h', Math.round(bg.h));
+    svKnob.style.left = `${bg.s * 100}%`; svKnob.style.top = `${(1 - bg.v) * 100}%`;
+    hueIn.value = Math.round(bg.h);
+    if (document.activeElement !== hexIn) hexIn.value = hex;
+    hexIn.classList.remove('bad');
+    bgName.textContent = hex;
+    sv.setAttribute('aria-valuetext', hex);
+    presets.forEach((p) => p.classList.toggle('on', p.dataset.hex === hex));
+    emit('emblem:bg', { hex });
+    try { localStorage.setItem('emblemBg', hex); } catch (e) { /* private mode */ }
+  }
+  const setHex = (hex) => { Object.assign(bg, hexToHsv(hex)); applyBg(hex); };
+  const svFrom = (e) => {
+    const r = sv.getBoundingClientRect();
+    bg.s = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    bg.v = 1 - Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    applyBg();
+  };
+  sv.addEventListener('pointerdown', (e) => { sv.setPointerCapture(e.pointerId); svFrom(e); });
+  sv.addEventListener('pointermove', (e) => { if (sv.hasPointerCapture(e.pointerId)) svFrom(e); });
+  sv.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 0.1 : 0.02;
+    const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+    if (!moves[e.key]) return;
+    e.preventDefault();
+    bg.s = Math.min(1, Math.max(0, bg.s + moves[e.key][0])); bg.v = Math.min(1, Math.max(0, bg.v + moves[e.key][1]));
+    applyBg();
+  });
+  hueIn.addEventListener('input', () => { bg.h = +hueIn.value; applyBg(); });
+  hexIn.addEventListener('input', () => {
+    let t = hexIn.value.trim().replace(/^#?/, '#');
+    if (/^#[0-9a-f]{3}$/i.test(t)) t = '#' + [...t.slice(1)].map((c) => c + c).join('');
+    if (/^#[0-9a-f]{6}$/i.test(t)) setHex(t.toUpperCase()); else hexIn.classList.add('bad');
+  });
+  hexIn.addEventListener('blur', () => { hexIn.value = state.bg; hexIn.classList.remove('bad'); });
+  presets.forEach((p) => { p.style.setProperty('--p', p.dataset.hex); p.addEventListener('click', () => setHex(p.dataset.hex)); });
+  let savedBg = null;
+  try { savedBg = localStorage.getItem('emblemBg'); } catch (e) { /* private mode */ }
+  setHex(/^#[0-9A-F]{6}$/.test(savedBg || '') ? savedBg : '#C9CBC6');
 
   // ----- Rider: Original or Pony Tail -----
   const models = document.querySelectorAll('#models button');

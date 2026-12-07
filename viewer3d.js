@@ -4,7 +4,7 @@ import * as THREE from './vendor/three/three.module.min.js';
 import { STLLoader } from './vendor/three/STLLoader.js';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 
-const BG = 0xe9eae6;
+const BG = '#c9cbc6';
 const THICKNESS_MM = 4;
 
 // Load and prepare the STL: centered, back face on z=0, mirrored so the rider faces left like the real emblem.
@@ -28,25 +28,33 @@ export function loadEmblem(stl) {
   return cache.get(stl);
 }
 
-export async function mount(container, { stl, color, widthMm, heightMm, unit = 'in' }) {
+export async function mount(container, { stl, color, bg = BG, widthMm, heightMm, unit = 'in' }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(BG);
+  scene.background = new THREE.Color(bg);
   const camera = new THREE.PerspectiveCamera(30, 1, 1, 5000);
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f88, 1.25));
   const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(-1.2, 1.6, 2.2); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(1.5, -0.6, 1.0); scene.add(rim);
 
-  // grid behind the emblem, for scale: 1 inch squares (or 1 cm in mm mode)
-  let grid = null;
+  // grid behind the emblem, for scale: 1 inch squares (or 1 cm in mm mode); lines are a shade off the background
+  let grid = null, gridUnit = unit;
+  const gridColors = () => {
+    const b = scene.background, lum = 0.2126 * b.r + 0.7152 * b.g + 0.0722 * b.b;
+    const dark = lum <= 0.2, toward = new THREE.Color(dark ? 0xffffff : 0x000000);
+    const k = dark ? 0.09 : 1;                           // colors mix in linear light, so a little white goes a long way
+    return [b.clone().lerp(toward, 0.2 * k), b.clone().lerp(toward, (gridUnit === 'in' ? 0.11 : 0.08) * k)];
+  };
   function setGrid(u) {
+    gridUnit = u;
     if (grid) { scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); }
-    grid = u === 'in' ? new THREE.GridHelper(40 * 25.4, 40, 0xb3b8b0, 0xc9cdc6) : new THREE.GridHelper(1000, 100, 0xbfc3bc, 0xd2d5cf);
+    const [c1, c2] = gridColors();
+    grid = u === 'in' ? new THREE.GridHelper(40 * 25.4, 40, c1, c2) : new THREE.GridHelper(1000, 100, c1, c2);
     grid.rotation.x = Math.PI / 2; grid.position.z = -0.6;
     scene.add(grid);
   }
@@ -96,6 +104,7 @@ export async function mount(container, { stl, color, widthMm, heightMm, unit = '
 
   document.addEventListener('emblem:color', (e) => mat.color.set(e.detail.hex));
   document.addEventListener('emblem:units', (e) => setGrid(e.detail.unit));
+  document.addEventListener('emblem:bg', (e) => { scene.background.set(e.detail.hex); setGrid(gridUnit); });
   document.addEventListener('emblem:size', (e) => {
     const before = camera.position.length();
     shownW = e.detail.widthMm;

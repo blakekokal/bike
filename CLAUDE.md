@@ -21,9 +21,13 @@ Every update should go live on its own; don't stop at a side branch and wait for
 ## Other notes
 
 - Trail Reports (customer reviews) live in `reviews.js`; photos in `images/customers/`.
-- Color picker photos are `images/color-<name>.jpg`: emblems cut out onto a light studio backdrop.
+- Color picker photos are `images/color-<name>.webp` (and `ponytail-<name>.webp`): transparent cutouts
+  (emblem + soft shadow, no backdrop) so the Shop's Background picker color shows behind them. They were cut from
+  JPGs that sat on a light studio backdrop (git history); a new photo on that backdrop needs the same cutout.
   Since 2026-12-07 most come from the owner's renders in Drive "bonnie bike/newbikepics" (each oriented to match
   the real emblem; green and white are still the older photo cutouts). Lime is a color too.
+- Shop has a Background picker (drag square + hue bar + hex field + presets, saved in localStorage) that colors the
+  photo stage and the 3D viewer background (`emblem:bg` event).
 - Shop has a Rider switch: Original (10 colors) or Pony Tail (Grey, Yellow: `images/ponytail-*.jpg`).
   3D and AR buttons hide for the Pony Tail (the STL is the Original's shape).
 - Keep the `CNAME` file: it holds the custom domain.

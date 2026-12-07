@@ -93,14 +93,33 @@
   const name = document.getElementById('cname');
   swatches.forEach((b) => b.addEventListener('click', () => {
     swatches.forEach((x) => x.classList.toggle('on', x === b));
+    const img = b.dataset.img;
     name.textContent = b.dataset.n;
     state.color = getComputedStyle(b).getPropertyValue('--c').trim() || '#151515';
     state.colorName = b.dataset.n;
-    colorThumb.dataset.src = b.dataset.img;
-    colorThumb.querySelector('img').src = b.dataset.img;
+    colorThumb.dataset.src = img;
+    colorThumb.querySelector('img').src = img;
     if (v3d.hidden) select(colorThumb);        // in 3D, recolor the model and stay in 3D
     emit('emblem:color', { hex: state.color });
     updateNote(); updateBuy();
+  }));
+
+  // ----- Rider: Original or Pony Tail -----
+  const models = document.querySelectorAll('#models button');
+  const mname = document.getElementById('mname');
+  const pname = document.getElementById('pname');
+  const btnAr3 = document.getElementById('view-ar');
+  const TITLES = { original: ['Original', 'The Original Rider'], pony: ['Pony Tail', 'The Pony Tail Rider'] };
+  models.forEach((m) => m.addEventListener('click', () => {
+    const kind = m.dataset.model;
+    models.forEach((x) => x.classList.toggle('on', x === m));
+    mname.textContent = TITLES[kind][0]; pname.textContent = TITLES[kind][1];
+    swatches.forEach((x) => { x.hidden = x.dataset.model !== kind; });
+    // the 3D model and AR are made from the Original's shape only
+    btn3d.hidden = kind !== 'original'; if (btnAr3) btnAr3.hidden = kind !== 'original';
+    if (kind !== 'original' && !v3d.hidden) showPhoto();
+    const first = [...swatches].find((x) => !x.hidden);
+    if (first) first.click();
   }));
 
   // ----- Size -----

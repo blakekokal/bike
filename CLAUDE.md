@@ -15,6 +15,10 @@ update with the new version number on its own last line (e.g. **Live version: v1
 
 - Trail Reports (customer reviews) live in `reviews.js`; photos in `images/customers/`.
 - Color picker photos are `images/color-<name>.jpg`: emblems cut out onto a light studio backdrop.
+  Since 2026-12-07 most come from the owner's renders in Drive "bonnie bike/newbikepics" (each oriented to match
+  the real emblem; green and white are still the older photo cutouts). Lime is a color too.
+- Shop has a Rider switch: Original (10 colors) or Pony Tail (Grey, Yellow: `images/ponytail-*.jpg`).
+  3D and AR buttons hide for the Pony Tail (the STL is the Original's shape).
 - Keep the `CNAME` file: it holds the custom domain.
 - Logo: `images/logo.png` (header) is the owner's logo with the black parts filled off-white for the black header.
   Full-size sources: `images/logo-light-full.png` (for dark backgrounds) and `images/logo-black-full.png` (for white).

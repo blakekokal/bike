@@ -34,7 +34,7 @@
   const btn3d = document.getElementById('view-3d');
   const state = { color: '#151515', colorName: 'Black', size: 'original', widthMm: 127, heightMm: 114.3, unit: 'in' };
   const IN = 25.4;
-  const fmtIn = (mm) => `${(Math.round(mm / IN * 10) / 10).toString()}"`;
+  const fmtIn = (mm) => `${(Math.round(mm / IN * 100) / 100).toString()}"`;   // 2 decimals so 1/4" steps show exactly
   const fmtMm = (mm) => `${Math.round(mm)} mm`;
   const fmt = (mm) => (state.unit === 'in' ? fmtIn(mm) : fmtMm(mm));
   const dims = () => state.unit === 'in' ? `${fmtIn(state.widthMm)} × ${fmtIn(state.heightMm)}` : `${Math.round(state.widthMm)} × ${Math.round(state.heightMm)} mm`;
@@ -131,6 +131,7 @@
   const custom = document.getElementById('custom-size');
   const range = document.getElementById('size-range');
   const out = document.getElementById('size-out');
+  const boxSize = document.getElementById('box-size');
   const price = document.getElementById('price');
   const buy = document.getElementById('buy-btn');
   const buyLabel = document.getElementById('buy-label');
@@ -164,6 +165,7 @@
   function showSize() {
     sname.textContent = `${state.size === 'custom' ? 'Custom' : SIZES[state.size].label} · ${dims()}`;
     out.textContent = `${fmt(state.widthMm)} wide`;
+    if (boxSize) boxSize.innerHTML = `Size: ${fmtIn(state.widthMm)} wide × ${fmtIn(state.heightMm)} tall <small class="mm">(${Math.round(state.widthMm)} × ${Math.round(state.heightMm)} mm)</small>`;
     updateNote();
   }
   sizeBtns.forEach((b) => b.addEventListener('click', () => setSize(b.dataset.size, +range.value)));

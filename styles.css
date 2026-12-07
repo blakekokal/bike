@@ -1,4 +1,4 @@
-/* BikeEmblem — black / off-white / olive. Built from the "Pit Lane" demo. */
+/* BikeEmblem — black / off-white / green / amber. Built from the "Pit Lane" demo. */
 :root{--blk:#000;--asph:#111212;--asph2:#1a1b1b;--mint:#2fbf5f;--green:#2fbf5f;--amber:#f5b700;--white:#f2f3ef;--gray:#9a9d98;--text:#f2f3ef;--todo:#f2c94c}
 *{box-sizing:border-box}body{margin:0;background:var(--blk);color:var(--text);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
@@ -133,8 +133,8 @@ footer{border-top:1px solid #242625;padding:28px 0 80px;color:var(--gray)}footer
 .rv .ph img{width:100%;height:100%;object-fit:cover}
 .rv.empty{opacity:.8}
 
-@media(max-width:860px){.vid-grid{grid-template-columns:1fr;gap:32px;justify-items:center}.vid-copy{width:100%}.links{display:none}.grid,.stores,.laps{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}.hero:after{opacity:.35;width:100%;clip-path:none}.stripes{display:none}.vs .w{grid-template-columns:1fr 1fr}.vs .photo{grid-column:span 2}.vs .photo img{aspect-ratio:16/9}.shop .w{grid-template-columns:1fr}
-@media(max-width:520px){nav .w{height:72px}.logo img{height:52px}.sw{gap:6px}.sw button{width:30px;height:30px}.grid,.stores,.laps{grid-template-columns:1fr}.play{width:72px;height:72px;margin:-36px 0 0 -36px}nav .btn{display:none}.vs .w{grid-template-columns:1fr}.vs .photo{grid-column:auto}.gal{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(5,1fr);order:2}
+@media(max-width:860px){.vid-grid{grid-template-columns:1fr;gap:32px;justify-items:center}.vid-copy{width:100%}.links{display:none}.grid,.stores,.laps{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}.hero:after{opacity:.35;width:100%;clip-path:none}.stripes{display:none}.vs .w{grid-template-columns:1fr 1fr}.vs .photo{grid-column:span 2}.vs .photo img{aspect-ratio:16/9}.shop .w{grid-template-columns:1fr}}
+@media(max-width:520px){nav .w{height:72px}.logo img{height:52px}.sw{gap:6px}.sw button{width:30px;height:30px}.grid,.stores,.laps{grid-template-columns:1fr}.play{width:72px;height:72px;margin:-36px 0 0 -36px}nav .btn{display:none}.vs .w{grid-template-columns:1fr}.vs .photo{grid-column:auto}.gal{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(5,1fr);order:2}}
 /* AR sheet ("See it on your car") */
 body.arlock{overflow:hidden}
 .arsheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:16px}

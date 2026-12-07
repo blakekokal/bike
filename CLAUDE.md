@@ -25,6 +25,7 @@ update with the new version number on its own last line (e.g. **Live version: v1
   Current logo (owner's "setting 1" from the logo mountain tuner): BIKE EMBLEM in one straight row
   (Saira Condensed Black, upright), a 2-peak gray mountain line above the words, the bike riding that line
   (tilted -2 deg). Rider wheels are perfect circles; there is a slit between the arms like the real emblem.
+  A vertical ".COM" (reading bottom to top, same color as BIKE) sits right after EMBLEM.
 - 3D viewer: `viewer3d.js` (three.js vendored in `vendor/three/`, no CDN) loads `media/emblem-original.stl`
   ("bike no logo.stl" from the owner, 123.9 x 106.2 x 4 mm, mirrored in the viewer so the rider faces left).
   It only loads when someone taps "3D" in the Shop. Size buttons: Original 5" x 4.5" ($15), XL 12" x 12" ($25),

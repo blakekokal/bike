@@ -26,7 +26,7 @@ Every update should go live on its own; don't stop at a side branch and wait for
   JPGs that sat on a light studio backdrop (git history); a new photo on that backdrop needs the same cutout.
   Since 2026-12-07 most come from the owner's renders in Drive "bonnie bike/newbikepics" (each oriented to match
   the real emblem; green and white are still the older photo cutouts). Lime is a color too.
-- Shop has a Background picker (folded under a "Change" button next to the hex; drag square + hue bar + hex field + presets, saved in localStorage) that colors the
+- Shop has a car color picker, labeled "Select your car's color" (the background behind the emblem; folded under a "Change" button next to the hex; drag square + hue bar + hex field + presets, saved in localStorage) that colors the
   photo stage and the 3D viewer background (`emblem:bg` event).
 - Shop has a Rider switch: Original (10 colors) or Pony Tail (Grey, Yellow: `images/ponytail-*.webp`).
   3D and AR buttons hide for the Pony Tail (the STL is the Original's shape).

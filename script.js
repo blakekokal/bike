@@ -111,7 +111,6 @@
   const svKnob = document.getElementById('bg-sv-knob');
   const hueIn = document.getElementById('bg-hue');
   const hexIn = document.getElementById('bg-hex');
-  const bgName = document.getElementById('bg-name');
   const presets = document.querySelectorAll('#bg-presets button');
   const bg = { h: 80, s: 0, v: 0 };
   const hsvToHex = (h, s, v) => {
@@ -135,7 +134,6 @@
     hueIn.value = Math.round(bg.h);
     if (document.activeElement !== hexIn) hexIn.value = hex;
     hexIn.classList.remove('bad');
-    bgName.textContent = hex;
     sv.setAttribute('aria-valuetext', hex);
     presets.forEach((p) => p.classList.toggle('on', p.dataset.hex === hex));
     emit('emblem:bg', { hex });

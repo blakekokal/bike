@@ -129,7 +129,7 @@
     const hex = fromHex || hsvToHex(bg.h, bg.s, bg.v);
     state.bg = hex;
     gal.style.setProperty('--stage', hex);
-    document.getElementById('bgpick').style.setProperty('--stage', hex);
+    document.getElementById('bg-opt').style.setProperty('--stage', hex);
     sv.style.setProperty('--h', Math.round(bg.h));
     svKnob.style.left = `${bg.s * 100}%`; svKnob.style.top = `${(1 - bg.v) * 100}%`;
     hueIn.value = Math.round(bg.h);
@@ -165,6 +165,15 @@
     if (/^#[0-9a-f]{6}$/i.test(t)) setHex(t.toUpperCase()); else hexIn.classList.add('bad');
   });
   hexIn.addEventListener('blur', () => { hexIn.value = state.bg; hexIn.classList.remove('bad'); });
+  // the picker stays folded away until "Change" is tapped
+  const bgToggle = document.getElementById('bg-toggle');
+  const bgPanel = document.getElementById('bgpick');
+  bgToggle.addEventListener('click', () => {
+    const open = bgPanel.hidden;
+    bgPanel.hidden = !open;
+    bgToggle.setAttribute('aria-expanded', String(open));
+    document.getElementById('bg-toggle-label').textContent = open ? 'Done' : 'Change';
+  });
   presets.forEach((p) => { p.style.setProperty('--p', p.dataset.hex); p.addEventListener('click', () => setHex(p.dataset.hex)); });
   let savedBg = null;
   try { savedBg = localStorage.getItem('emblemBg'); } catch (e) { /* private mode */ }

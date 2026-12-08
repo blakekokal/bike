@@ -168,3 +168,9 @@ body.arlock{overflow:hidden}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
 .presets button{width:24px;height:24px;border-radius:50%;border:1px solid #4a4d48;background:var(--p);cursor:pointer;padding:0}
 .presets button.on{outline:2px solid var(--mint);outline-offset:2px}
+.bghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bgtoggle{display:inline-flex;align-items:center;gap:8px;font:800 .8rem "Saira Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--text);background:transparent;border:1px solid #3a3d39;border-radius:4px;padding:4px 10px 4px 5px;cursor:pointer}
+.bgtoggle:hover,.bgtoggle[aria-expanded=true]{border-color:var(--mint)}
+.bgtoggle:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.bgtoggle .chip{width:18px;height:18px;border-radius:3px;border:1px solid rgba(255,255,255,.25);background:var(--stage,#c9cbc6)}
+.bgtoggle:after{content:"▾";color:var(--gray);font-size:.9em}.bgtoggle[aria-expanded=true]:after{content:"▴"}
